@@ -1,4 +1,4 @@
-package com.back.boundedContext.member.entity;
+package com.back.boundedContext.member.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+// JPA에서는 entity가 도메인
 @Entity
 @NoArgsConstructor
 @Getter
