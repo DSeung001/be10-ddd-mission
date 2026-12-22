@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @NoArgsConstructor
 public class Member extends BaseIdAndTime {
+    // 이름은 고유 값
     @Column(unique = true)
     private String username;
     private String password;
