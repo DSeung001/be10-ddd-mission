@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+// 규칙은 도메인에
 // JPA에서는 entity가 도메인
 @Entity
 @NoArgsConstructor
