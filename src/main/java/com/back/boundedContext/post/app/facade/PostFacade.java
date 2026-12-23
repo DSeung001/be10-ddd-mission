@@ -44,9 +44,11 @@ public class PostFacade {
                 member.getModifyDate(),
                 member.getUsername(),
                 "",
-                member.getNickname()
+                member.getNickname(),
+                member.getActivityScore()
         );
 
+        // save가 upsert니까
         return postMemberRepository.save(_member);
     }
 }

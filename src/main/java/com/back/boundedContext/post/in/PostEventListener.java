@@ -1,7 +1,8 @@
 package com.back.boundedContext.post.in;
 
 import com.back.boundedContext.post.app.facade.PostFacade;
-import com.back.shared.post.event.MemberJoinedEvent;
+import com.back.shared.post.event.member.MemberJoinedEvent;
+import com.back.shared.post.event.member.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,12 @@ public class PostEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event){
+        postFacade.syncMember(event.getMember());
+    }
+
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(MemberModifiedEvent event){
         postFacade.syncMember(event.getMember());
     }
 }
