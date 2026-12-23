@@ -9,7 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "POST_POST_MEMBER")
+@Table(name = "POST_MEMBER")
 @NoArgsConstructor
 @Getter
 public class PostMember extends BaseIdAndTimeManual {
