@@ -1,6 +1,5 @@
 package com.back.boundedContext.post.app.facade;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -22,7 +21,7 @@ public class PostFacade {
     private final PostWriteUseCase postWriteUseCase;
 
     @Transactional
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
         return postWriteUseCase.write(author, title, content);
     }
 
@@ -50,5 +49,10 @@ public class PostFacade {
 
         // save가 upsert니까
         return postMemberRepository.save(_member);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<PostMember> findMemberByUsername(String username) {
+        return postMemberRepository.findByUsername(username);
     }
 }
