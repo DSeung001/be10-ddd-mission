@@ -1,9 +1,7 @@
-package com.back.global.initData;
+package com.back.boundedContext.post.in;
 
-import com.back.boundedContext.member.app.facade.MemberFacade;
-import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.app.facade.PostFacade;
+import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.rsData.RsData;
 import lombok.extern.slf4j.Slf4j;
@@ -11,54 +9,34 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 @Configuration
 @Slf4j
-public class DataInit {
-    private final DataInit self;
-    private final MemberFacade memberFacade;
+public class PostDataInit {
+    private final PostDataInit self;
     private final PostFacade postFacade;
 
-    public DataInit(
-            @Lazy DataInit self,
-            MemberFacade memberFacade,
+    public PostDataInit(
+            @Lazy PostDataInit self,
             PostFacade postFacade
     ) {
         this.self = self;
-        this.memberFacade = memberFacade;
         this.postFacade = postFacade;
     }
 
     @Bean
-    public ApplicationRunner baseInitDataRunner() {
+    @Order(2)
+    public ApplicationRunner postDataInitApplicationRunner() {
         return args -> {
-            self.makeBaseMembers();
-
-            new Thread(()  ->{
-                self.makeBasePosts();
-                self.makeBasePostComments();
-            }).start();
+            self.makeBasePosts();
+            self.makeBasePostComments();
         };
     }
 
-    // Spring의 AOP Proxy를 거쳐 @Transactional을 실행하기 위함
-    // AOP: 공통 관심사를 핵심 비즈니스 로직에서 분리하는 프로그래밍 패러다임
-    // AOP Proxy: 메서드 호출에 개입하여 공통 기능을 실행하는 실제 대리 객체 = Go의 미들웨어과 유사
-    // 내부 바로 접근은 AOP를 우회하므로 주의
     @Transactional
-    public void makeBaseMembers() {
-        if (memberFacade.count() > 0) return;
-        Member systemMember = memberFacade.join("system", "1234", "시스템").getData();
-        Member holdingMember = memberFacade.join("holding", "1234", "홀딩").getData();
-        Member adminMember = memberFacade.join("admin", "1234", "관리자").getData();
-        Member user1Member = memberFacade.join("user1", "1234", "유저1").getData();
-        Member user2Member = memberFacade.join("user2", "1234", "유저2").getData();
-        Member user3Member = memberFacade.join("user3", "1234", "유저3").getData();
-    }
-
-    @Transactional
-    public void makeBasePosts(){
+    public void makeBasePosts() {
         if (postFacade.count() > 0) return;
 
         PostMember user1Member = postFacade.findMemberByUsername("user1").get();
