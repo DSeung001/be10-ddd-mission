@@ -3,6 +3,7 @@ package com.back.boundedContext.member.app.useCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.exception.DomainException;
+import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,12 +12,13 @@ import org.springframework.stereotype.Service;
 public class MemberJoinUseCase {
     private final MemberRepository memberRepository;
 
-    public Member join(String username, String password, String nickname) {
+    public RsData<Member> join(String username, String password, String nickname) {
         // ifPresent 이미 있으면 예외, 없으면 쓰기
         memberRepository.findByUsername(username).ifPresent(m -> {
             throw new DomainException("409-1", "이미 존재하는 username 입니다.");
         });
 
-        return memberRepository.save(new Member(username, password, nickname));
+        Member member = memberRepository.save(new Member(username, password, nickname));
+        return new RsData<>("201-1", "%d번 회원이 생성되었습니다.".formatted(member.getId()), member);
     }
 }
