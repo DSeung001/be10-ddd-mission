@@ -1,12 +1,23 @@
 package com.back.boundedContext.cash.domain;
 
+import com.back.global.jpa.entity.BaseEntity;
 import com.back.global.jpa.entity.BaseManualIdAndTime;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+/*
+* JPA(Jakarta Persistence)에서 엔티티의 영속성 전이(CascadeType) 상수
+* PERSIST와 REMOVE를 클래스 이름 없이 바로 쓰기 위해 정적 임포트(static import)하는 구문
+* PERSIST: 부모 영속화시 관련 자식도 함께 저장
+* REMOVE: 부모 엔티티 삭제시 연관된 자식도 함께 삭제
+* */
+import static jakarta.persistence.CascadeType.PERSIST;
+import static jakarta.persistence.CascadeType.REMOVE;
 
 @Entity
 @Table(name = "CASH_WALLET")
@@ -20,8 +31,56 @@ public class Wallet extends BaseManualIdAndTime {
     @ManyToOne(fetch = FetchType.LAZY)
     private CashMember holder;
 
-    public Wallet(CashMember holder){
+    @Getter
+    private long balance;
+
+    @OneToMany(mappedBy = "wallet", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
+    private List<CashLog> cashLogs = new ArrayList<>();
+
+    public Wallet(CashMember holder) {
         super(holder.getId());
         this.holder = holder;
+    }
+
+    public boolean hasBalance() {
+        return balance > 0;
+    }
+
+    // 입금 入金, 오버라이딩이긴 한데 맞추는구나 이걸로
+    public void credit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
+        balance += amount;
+        addCashLog(amount, eventType, relTypeCode, relId);
+    }
+    public void credit(long amount, CashLog.EventType eventType, BaseEntity rel) {
+        credit(amount, eventType, rel.getModelTypeCode(), rel.getId());
+    }
+    public void credit(long amount, CashLog.EventType eventType) {
+        credit(amount, eventType, holder);
+    }
+
+    // 출금 出金
+    public void debit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
+        balance -= amount;
+        addCashLog(-amount, eventType, relTypeCode, relId);
+    }
+    public void debit(long amount, CashLog.EventType eventType, BaseEntity rel) {
+        debit(amount, eventType, rel.getModelTypeCode(), rel.getId());
+    }
+    public void debit(long amount, CashLog.EventType eventType) {
+        debit(amount, eventType, holder);
+    }
+
+    private CashLog addCashLog(long amount, CashLog.EventType eventType, String relTypeCode, int relId){
+        CashLog cashLog = new CashLog(
+                eventType,
+                relTypeCode,
+                relId,
+                holder,
+                this,
+                amount,
+                balance
+        );
+        cashLogs.add(cashLog);
+        return cashLog;
     }
 }
