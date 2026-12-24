@@ -1,5 +1,7 @@
 package com.back.boundedContext.post.app.facade;
 
+import com.back.boundedContext.post.app.support.PostSupport;
+import com.back.boundedContext.post.app.useCase.PostSyncMemberUseCase;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -16,9 +18,14 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class PostFacade {
-    private final PostRepository postRepository;
-    private final PostMemberRepository postMemberRepository;
+    private final PostSupport postSupport;
+    private final PostSyncMemberUseCase postSyncMemberUseCase;
     private final PostWriteUseCase postWriteUseCase;
+
+    @Transactional
+    public PostMember syncMember(MemberDto member) {
+        return postSyncMemberUseCase.syncMember(member);
+    }
 
     @Transactional
     public RsData<Post> write(PostMember author, String title, String content) {
@@ -26,33 +33,17 @@ public class PostFacade {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
+    public long count() {
+        return postSupport.count();
     }
 
     @Transactional(readOnly = true)
-    public long count() {
-        return postRepository.count();
-    }
-
-    @Transactional
-    public PostMember syncMember(MemberDto member){
-        PostMember _member = new PostMember(
-                member.getId(),
-                member.getCreateDate(),
-                member.getModifyDate(),
-                member.getUsername(),
-                "",
-                member.getNickname(),
-                member.getActivityScore()
-        );
-
-        // save가 upsert니까
-        return postMemberRepository.save(_member);
+    public Optional<Post> findById(int id) {
+        return postSupport.findById(id);
     }
 
     @Transactional(readOnly = true)
     public Optional<PostMember> findMemberByUsername(String username) {
-        return postMemberRepository.findByUsername(username);
+        return postSupport.findMemberByUsername(username);
     }
 }
