@@ -1,6 +1,6 @@
 package com.back.boundedContext.market.in;
 
-import com.back.boundedContext.market.app.MarketFacade;
+import com.back.boundedContext.market.app.facade.MarketFacade;
 import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.post.event.member.MemberJoinedEvent;
 import com.back.shared.post.event.member.MemberModifiedEvent;
