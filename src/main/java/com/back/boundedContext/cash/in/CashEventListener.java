@@ -2,6 +2,7 @@ package com.back.boundedContext.cash.in;
 
 import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
+import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.post.event.member.MemberJoinedEvent;
 import com.back.shared.post.event.member.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -20,8 +21,8 @@ public class CashEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event){
-        CashMember member = cashFacade.syncMember(event.getMember());
-        cashFacade.createWallet(member);
+        // sync + wallet 생성을 하나로 합친거네
+        cashFacade.syncMember(event.getMember());
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
@@ -30,4 +31,9 @@ public class CashEventListener {
         cashFacade.syncMember(event.getMember());
     }
 
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(CashMemberCreatedEvent event) {
+        cashFacade.createWallet(event.getMember());
+    }
 }
