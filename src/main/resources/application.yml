@@ -27,8 +27,8 @@ spring:
 logging:
   level:
     com.back: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
-    org.hibernate.orm.jdbc.extract: TRACE
+    org.hibernate.orm.jdbc.bind: INFO
+    org.hibernate.orm.jdbc.extract: INFO
     org.springframework.transaction.interceptor: TRACE
     org.springframework.orm.jpa: DEBUG
 custom:
