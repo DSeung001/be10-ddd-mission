@@ -97,7 +97,9 @@ public class MarketFacade {
 
     @Transactional
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        // 컨트롤러가 넘긴 order는 조회 트랜잭션이 끝난 준영속 상태라 LAZY인 buyer를 읽으면 LazyInitializationException 발생
+        // 현재 트랜잭션에서 다시 조회해 영속 상태로 사용 (requestPaymentDate 변경도 DB에 반영됨)
+        marketSupport.findOrderById(order.getId()).get().requestPayment(pgPaymentAmount);
     }
 
     @Transactional

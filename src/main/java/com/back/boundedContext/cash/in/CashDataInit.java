@@ -14,12 +14,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Configuration
 @Slf4j
-public class CashDatainit {
-    private final CashDatainit self;
+public class CashDataInit {
+    private final CashDataInit self;
     private final CashFacade cashFacade;
 
-    public CashDatainit(
-            @Lazy CashDatainit self,
+    public CashDataInit(
+            @Lazy CashDataInit self,
             CashFacade cashFacade
     ) {
         this.self = self;
