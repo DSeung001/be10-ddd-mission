@@ -1,6 +1,5 @@
 package com.back.shared.post.dto;
 
-import com.back.boundedContext.post.domain.Post;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -15,9 +14,7 @@ import java.time.LocalDateTime;
 mode = JsonCreator.Mode.PROPERTIES: JSON의 각 키-값(Key-Value) 쌍을
 생성자의 파라미터 이름에 맞춰 1:1로 매핑하라는 모드입니다
 * */
-@AllArgsConstructor(
-        onConstructor_ = @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-)
+@AllArgsConstructor
 @Getter
 public class PostDto {
     private final int id;
@@ -27,16 +24,4 @@ public class PostDto {
     private final String authorName;
     private final String title;
     private final String content;
-
-    public PostDto(Post post) {
-        this(
-                post.getId(),
-                post.getCreateDate(),
-                post.getModifyDate(),
-                post.getAuthor().getId(),
-                post.getAuthor().getNickname(),
-                post.getTitle(),
-                post.getContent()
-        );
-    }
 }
