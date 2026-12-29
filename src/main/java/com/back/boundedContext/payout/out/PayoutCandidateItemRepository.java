@@ -10,5 +10,6 @@ import java.util.List;
 
 public interface PayoutCandidateItemRepository extends JpaRepository<PayoutCandidateItem, Integer> {
     // 날짜동안 pageable로 페이지네이션해서 가져옴
+    // 연결된 PayoutItem을 PaymentDate 전을 기준으로 가져옴
     List<PayoutCandidateItem> findByPayoutItemIsNullAndPaymentDateBeforeOrderByPayeeAscIdAsc(LocalDateTime paymentDate, Pageable pageable);
 }
