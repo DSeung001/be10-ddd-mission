@@ -4,6 +4,7 @@ import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
+import com.back.shared.payout.event.PayoutCompletedEvent;
 import com.back.shared.post.event.member.MemberJoinedEvent;
 import com.back.shared.post.event.member.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -42,5 +43,11 @@ public class CashEventListener {
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MarketOrderPaymentRequestedEvent event) {
         cashFacade.completeOrderPayment(event.getOrder(), event.getPgPaymentAmount());
+    }
+
+    @TransactionalEventListener
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(PayoutCompletedEvent event) {
+        cashFacade.completePayout(event.getPayout());
     }
 }

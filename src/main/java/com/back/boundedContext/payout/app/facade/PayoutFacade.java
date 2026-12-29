@@ -1,11 +1,7 @@
 package com.back.boundedContext.payout.app.facade;
 
 import com.back.boundedContext.payout.app.support.PayoutSupport;
-import com.back.boundedContext.payout.app.usecase.PayoutAddPayoutCandidateItemsUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutCollectPayoutItemsMoreUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutCreatePayoutUseCase;
-
-import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
+import com.back.boundedContext.payout.app.usecase.*;
 import com.back.boundedContext.payout.domain.PayoutCandidateItem;
 import com.back.global.rsData.RsData;
 import com.back.boundedContext.payout.domain.Payout;
@@ -25,6 +21,7 @@ public class PayoutFacade {
     private final PayoutCreatePayoutUseCase payoutCreatePayoutUseCase;
     private final PayoutAddPayoutCandidateItemsUseCase payoutAddPayoutCandidateItemsUseCase;
     private final PayoutCollectPayoutItemsMoreUseCase payoutCollectPayoutItemsMoreUseCase;
+    private final PayoutCompletePayoutsMoreUseCase payoutCompletePayoutsMoreUseCase;
     private final PayoutSupport payoutSupport;
 
     @Transactional
@@ -33,8 +30,8 @@ public class PayoutFacade {
     }
 
     @Transactional
-    public Payout createPayout(PayoutMemberDto payee) {
-        return payoutCreatePayoutUseCase.createPayout(payee);
+    public Payout createPayout(int payeeId) {
+        return payoutCreatePayoutUseCase.createPayout(payeeId);
     }
 
     @Transactional
@@ -53,4 +50,8 @@ public class PayoutFacade {
                 .findPayoutCandidateItems();
     }
 
+    @Transactional
+    public RsData<Integer> completePayoutsMore(int limit) {
+        return payoutCompletePayoutsMoreUseCase.completePayoutsMore(limit);
+    }
 }
