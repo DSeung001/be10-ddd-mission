@@ -5,7 +5,7 @@ public class Util {
     public static class reflection {
         public static void setField(Object obj, String fieldName, Object value) {
             try {
-                // 전달받은 설꼐도에서 동일한 필드 가져오기
+                // 전달받은 설계도에서 동일한 필드 가져오기
                 var field = obj.getClass().getDeclaredField(fieldName);
                 // 캡슐화 일시 해제
                 field.setAccessible(true);

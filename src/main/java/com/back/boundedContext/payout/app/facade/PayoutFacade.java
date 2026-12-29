@@ -9,7 +9,6 @@ import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
 import com.back.boundedContext.payout.domain.PayoutCandidateItem;
 import com.back.global.rsData.RsData;
 import com.back.boundedContext.payout.domain.Payout;
-import com.back.global.rsData.RsData;
 import com.back.shared.market.dto.OrderDto;
 import com.back.shared.payout.dto.PayoutMemberDto;
 import com.back.shared.post.dto.MemberDto;
